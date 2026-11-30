@@ -448,7 +448,8 @@ export class JobManager {
 		const run: SupervisedRun = new SupervisedRun({
 			command,
 			cwd,
-			env,
+			// Lets tools tell a background run from a foreground one (pi-phase uses it for a longer default queue budget).
+			env: { ...(env ?? process.env), PI_JOB: "1" },
 			graceMs: this.opts.killGraceMs,
 			drainMs: this.opts.drainMs,
 			onOutput,
